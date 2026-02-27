@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "Flexytest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01/03/2026 - volume 200 (nominal)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"01/03/2026\",\n  \"volume\": 200\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/activations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["activations"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"activated_assets\": [\n    {\"code\":\"ASSET-2\",\"name\":\"Asset 2\",\"activation_cost\":0.1,\"volume\":200}\n  ],\n  \"total_cost\": 0.1,\n  \"total_volume\": 200\n}"
+        }
+      ]
+    },
+    {
+      "name": "04/03/2026 - volume 350",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"04/03/2026\",\n  \"volume\": 350\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/activations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["activations"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"activated_assets\": [\n    {\"code\":\"ASSET-2\",\"name\":\"Asset 2\",\"activation_cost\":0.1,\"volume\":200},\n    {\"code\":\"ASSET-10\",\"name\":\"Asset 10\",\"activation_cost\":0.5,\"volume\":60},\n    {\"code\":\"ASSET-1\",\"name\":\"Asset 1\",\"activation_cost\":1.5,\"volume\":100}\n  ],\n  \"total_cost\": 2.1,\n  \"total_volume\": 360\n}"
+        }
+      ]
+    },
+    {
+      "name": "06/03/2026 - volume 100",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"06/03/2026\",\n  \"volume\": 100\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/activations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["activations"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"activated_assets\": [\n    {\"code\":\"ASSET-1\",\"name\":\"Asset 1\",\"activation_cost\":1.5,\"volume\":100}\n  ],\n  \"total_cost\": 1.5,\n  \"total_volume\": 100\n}"
+        }
+      ]
+    },
+    {
+      "name": "No assets available for the date",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"01/01/2026\",\n  \"volume\": 100\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/activations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["activations"]
+        }
+      },
+      "response": [
+        {
+          "name": "404 Not Found",
+          "status": "Not Found",
+          "code": 404,
+          "body": "no assets available for date 2026-01-01"
+        }
+      ]
+    },
+    {
+      "name": "Requested volume unreachable",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"04/03/2026\",\n  \"volume\": 99999\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/activations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["activations"]
+        }
+      },
+      "response": [
+        {
+          "name": "404 Not Found",
+          "status": "Not Found",
+          "code": 404,
+          "body": "Requested volume (99999) exceeds available volume (680)"
+        }
+      ]
+    },
+    {
+      "name": "Wrong date format",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"2026-03-04\",\n  \"volume\": 200\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/activations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["activations"]
+        }
+      },
+      "response": [
+        {
+          "name": "400 Bad Request",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "invalid date format"
+        }
+      ]
+    }
+  ]
+}
